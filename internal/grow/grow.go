@@ -1,6 +1,8 @@
 package grow
 
-// Extend returns s with v appended. Must not mutate the caller's visible prefix unexpectedly.
+// Extend returns a new slice with v appended.
 func Extend(s []int, v int) []int {
-	return append(s, v)
+	out := make([]int, len(s), len(s)+1)
+	copy(out, s)
+	return append(out, v)
 }
